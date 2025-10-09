@@ -6,8 +6,8 @@ import android.util.DisplayMetrics;
 
 public class Game {
     //Scene dimensions
-    private double sceneWidth;
-    private double sceneHeight;
+    private final double sceneWidth;
+    private final double sceneHeight;
 
     //Ball coordinates/speed
     private double ballX;
@@ -19,8 +19,6 @@ public class Game {
     private double bulletY;
     private double bulletSpeed;
 
-    //Gun coordinates/length
-    private double gunLength;
     private double gunX;
     private double gunY;
 
@@ -33,8 +31,8 @@ public class Game {
     private boolean hit;
 
     //Sound variables
-    private SoundPool soundPool;
-    private int soundId;
+    private final SoundPool soundPool;
+    private final int soundId;
 
     public Game(Context context, SoundPool soundPool, int soundId) {
         //Set sound pool and sound id
@@ -141,8 +139,8 @@ public class Game {
         this.ballSpeed = 8 + Math.random() * 4;
 
         //Gun length/angle
-        this.gunLength = 150;
-        this.gunX = gunLength;
+        //Gun coordinates/length
+        this.gunX = 150;
         this.gunY = 50 + Math.random() * ((sceneHeight * 2.0 / 3.0) - 100);
 
         //Bullet speed

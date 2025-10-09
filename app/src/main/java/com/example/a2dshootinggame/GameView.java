@@ -1,5 +1,6 @@
 package com.example.a2dshootinggame;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -7,8 +8,9 @@ import android.view.View;
 import android.graphics.Canvas;
 
 //Game view class
+@SuppressLint("ViewConstructor")
 public class GameView extends View {
-    private Game game;
+    private final Game game;
 
     //Constructor of Game view class
     public GameView(Context context, Game game) {
@@ -37,7 +39,7 @@ public class GameView extends View {
         //Radius of Ball/Bullet
         double radius = game.getRadius();
 
-        Paint paint = new Paint();
+        @SuppressLint("DrawAllocation") Paint paint = new Paint();
 
         //Draw background
         paint.setColor(Color.parseColor("#AAAAAA"));

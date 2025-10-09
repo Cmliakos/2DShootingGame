@@ -13,7 +13,6 @@ import androidx.annotation.NonNull;
 
 public class MainActivity extends Activity {
     private Game game;
-    private GameView gameView;
     private GestureDetector gestureDetector;
 
     //Main screen
@@ -29,7 +28,7 @@ public class MainActivity extends Activity {
         game = new Game(getApplicationContext(), soundPool, soundId);
 
         //Game view setup
-        gameView = new GameView(this, game);
+        GameView gameView = new GameView(this, game);
         setContentView(gameView);
 
         //Animate the game
