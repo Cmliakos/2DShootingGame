@@ -4,9 +4,7 @@ import android.content.Context;
 import android.media.SoundPool;
 import android.util.DisplayMetrics;
 
-public class Game
-{
-    private Context context;          //application context
+public class Game {
     private double sceneWidth;       //width of scene
     private double sceneHeight;      //height of scene
 
@@ -34,7 +32,6 @@ public class Game
     //Constructor of Game
     public Game(Context context, SoundPool soundPool, int soundId)
     {
-        this.context = context;
         //set sound pool and sound id
         this.soundPool = soundPool;
         this.soundId = soundId;

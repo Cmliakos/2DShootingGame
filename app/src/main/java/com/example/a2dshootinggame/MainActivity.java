@@ -6,6 +6,7 @@ import android.app.Activity;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.media.SoundPool;
+import androidx.annotation.NonNull;
 
 //Main program
 public class MainActivity extends Activity
@@ -53,8 +54,8 @@ public class MainActivity extends Activity
     //Gesture detector class
     private class TouchHandler extends GestureDetector.SimpleOnGestureListener
     {
-        //Event handler of double tap
-        public boolean onDoubleTap(MotionEvent event)
+        //Event handler of single tap event
+        public boolean onSingleTapConfirmed(@NonNull MotionEvent event)
         {
             //fire gun
             game.fire();
