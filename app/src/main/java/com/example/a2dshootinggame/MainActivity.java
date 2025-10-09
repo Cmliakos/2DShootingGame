@@ -25,7 +25,7 @@ public class MainActivity extends Activity
         int soundId = soundPool.load(this, R.raw.explosion, 1);
 
         //create game model
-        game = new Game(soundPool, soundId);
+        game = new Game(getApplicationContext(), soundPool, soundId);
 
         //create game view and display it
         gameView = new GameView(this, game);

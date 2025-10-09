@@ -1,9 +1,12 @@
 package com.example.a2dshootinggame;
 
+import android.content.Context;
 import android.media.SoundPool;
+import android.util.DisplayMetrics;
 
 public class Game
 {
+    private Context context;          //application context
     private double sceneWidth;       //width of scene
     private double sceneHeight;      //height of scene
 
@@ -29,14 +32,17 @@ public class Game
     private int soundId;                     //sound id
 
     //Constructor of Game
-    public Game(SoundPool soundPool, int soundId)
+    public Game(Context context, SoundPool soundPool, int soundId)
     {
-        //create initial game
-        initializeGame();
-
+        this.context = context;
         //set sound pool and sound id
         this.soundPool = soundPool;
         this.soundId = soundId;
+
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        this.sceneWidth = displayMetrics.widthPixels;     //set scene width
+        this.sceneHeight = displayMetrics.heightPixels;   //set scene height
+        initializeGame();                                //initialize game
     }
 
     //Method updates game model
@@ -163,10 +169,6 @@ public class Game
 
     private void initializeGame()
     {
-        //screen width/height
-        this.sceneWidth = 2000;
-        this.sceneHeight = 1000;
-
         //ball location/speed
         this.ballX = 600 + Math.random() * (sceneWidth - 800);
         this.ballY = sceneHeight - 10;
